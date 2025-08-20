@@ -21,6 +21,10 @@
             --color-danger: #EF4444; /* Red for problems/risks */
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--color-background);
@@ -107,11 +111,54 @@
     </style>
 </head>
 <body class="antialiased">
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="font-bold text-xl text-[--color-primary]">SocialAudits</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#problem" class="text-gray-700 hover:text-[--color-accent] px-3 py-2 rounded-md text-sm font-medium">The Problem</a>
+                        <a href="#solution" class="text-gray-700 hover:text-[--color-accent] px-3 py-2 rounded-md text-sm font-medium">Our Solution</a>
+                        <a href="#pipeline" class="text-gray-700 hover:text-[--color-accent] px-3 py-2 rounded-md text-sm font-medium">How It Works</a>
+                        <a href="#pricing" class="text-gray-700 hover:text-[--color-accent] px-3 py-2 rounded-md text-sm font-medium">Pricing</a>
+                        <a href="#testimonials" class="text-gray-700 hover:text-[--color-accent] px-3 py-2 rounded-md text-sm font-medium">Testimonials</a>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                     <a href="#pricing" class="primary-button font-medium py-2 px-4 rounded-lg text-sm">Get Started</a>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button" class="bg-gray-100 inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-gray-800 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 focus:ring-purple-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#problem" class="text-gray-700 hover:text-[--color-accent] block px-3 py-2 rounded-md text-base font-medium">The Problem</a>
+                <a href="#solution" class="text-gray-700 hover:text-[--color-accent] block px-3 py-2 rounded-md text-base font-medium">Our Solution</a>
+                <a href="#pipeline" class="text-gray-700 hover:text-[--color-accent] block px-3 py-2 rounded-md text-base font-medium">How It Works</a>
+                <a href="#pricing" class="text-gray-700 hover:text-[--color-accent] block px-3 py-2 rounded-md text-base font-medium">Pricing</a>
+                <a href="#testimonials" class="text-gray-700 hover:text-[--color-accent] block px-3 py-2 rounded-md text-base font-medium">Testimonials</a>
+            </div>
+        </div>
+    </nav>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 
         <!-- Header/Hero Section -->
-        <header class="grid md:grid-cols-2 gap-12 items-center mb-32">
+        <header class="grid md:grid-cols-2 gap-12 items-center mb-32 pt-16">
             <div class="text-center md:text-left">
                 <h1 class="text-5xl md:text-7xl font-black tracking-tight">Cut Through The <span class="gradient-text">Noise</span></h1>
                 <p class="mt-6 text-lg md:text-xl text-text-secondary max-w-xl mx-auto md:mx-0">Stop guessing. Start knowing. We replace vanity metrics with verifiable proof of impact, giving you crystal-clear data for your next hire.</p>
@@ -126,7 +173,7 @@
         </header>
 
         <!-- The Problem Section -->
-        <section class="mb-32 text-center">
+        <section id="problem" class="mb-32 text-center">
             <h2 class="text-4xl font-bold mb-4">The Problem: <span class="text-[--color-primary]">Chaos</span> in KOL Marketing</h2>
              <p class="text-lg text-text-secondary max-w-3xl mx-auto mb-12">Your budget is at risk from ghost followers, botted engagement, and brand-damaging partnerships. Without verifiable data, you can't prove what's working.</p>
             <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto text-left">
@@ -146,7 +193,7 @@
         </section>
 
         <!-- The Solution Section -->
-        <section class="mb-32 text-center">
+        <section id="solution" class="mb-32 text-center">
             <h2 class="text-4xl font-bold mb-4">The Solution: <span class="text-[--color-primary]">Clarity Over Chaos</span></h2>
              <p class="text-lg text-text-secondary max-w-3xl mx-auto mb-12">When fraud is everywhere and bots are indistinguishable from fans, you don’t need more noise — you need the truth. SocialAudits turns doubt into data.</p>
             <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto text-left">
@@ -200,7 +247,7 @@
         </section>
 
         <!-- How It Works / Pipeline Section -->
-        <section class="mb-32 text-center">
+        <section id="pipeline" class="mb-32 text-center">
             <h2 class="text-4xl font-bold mb-4">Our Exclusive Pipeline, Powered by koat.ai</h2>
             <p class="text-lg text-text-secondary mb-12 max-w-4xl mx-auto">An inside look at the powerful engine that drives our insights, turning raw data into your competitive advantage.</p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
@@ -282,7 +329,7 @@
         </section>
 
         <!-- Testimonials Section -->
-        <section class="mb-32">
+        <section id="testimonials" class="mb-32">
             <h2 class="text-4xl font-bold text-center mb-12">Trusted by Industry Leaders</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                 <blockquote class="bg-card border border-border rounded-2xl p-8 italic text-lg text-[--color-primary]">“SocialAudits helped us identify the real impact of our KOL campaigns and saved thousands in wasted spend.”<cite class="block not-italic text-right font-bold text-[--color-primary] mt-4">— Bitlayer Labs</cite></blockquote>
@@ -335,6 +382,19 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openIcon = mobileMenuButton.querySelector('svg:first-child');
+            const closeIcon = mobileMenuButton.querySelector('svg:last-child');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                openIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+            });
+
+            // FAQ data and rendering
             const faqs = [
                 {
                     q: "What makes SocialAudits different from other analytics platforms?",
@@ -384,3 +444,4 @@
 
 </body>
 </html>
+
