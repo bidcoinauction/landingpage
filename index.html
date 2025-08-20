@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialAudits - Cut Through The Noise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-background: #F8F9FC; /* Light, clean background */
+            --color-surface: #FFFFFF; /* White for cards */
+            --color-primary: #1D243D; /* Deep, trustworthy navy */
+            --color-accent: #6D28D9; /* Vibrant, modern purple for highlights */
+            --color-text-primary: #111827; /* High-contrast dark gray for text */
+            --color-text-secondary: #6B7280; /* Softer gray for subtitles */
+            --color-border: #E5E7EB; /* Light border for cards and inputs */
+            --color-success: #10B981; /* Green for positive points */
+            --color-danger: #EF4444; /* Red for problems/risks */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text-primary);
+            position: relative;
+            overflow-x: hidden; /* Prevent horizontal scroll from blur circles */
+        }
+
+        /* Layered blur background effect */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            width: 40vw;
+            height: 40vw;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        body::before {
+            top: -10%;
+            left: -10%;
+            background: radial-gradient(circle, rgba(109, 40, 217, 0.1), transparent 70%);
+        }
+
+        body::after {
+            bottom: -10%;
+            right: -10%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.1), transparent 70%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--color-accent), var(--color-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        .primary-button {
+            background-color: var(--color-accent);
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(109, 40, 217, 0.4);
+        }
+
+        .secondary-button {
+            background-color: transparent;
+            border: 1px solid var(--color-border);
+            color: var(--color-text-primary);
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .secondary-button:hover {
+            background-color: var(--color-surface);
+            border-color: var(--color-primary);
+        }
+        
+        .bg-card {
+            background-color: var(--color-surface);
+            box-shadow: 0 10px 25px -5px rgba(29, 36, 61, 0.05), 0 4px 6px -2px rgba(29, 36, 61, 0.05);
+        }
+        .border-border {
+            border-color: var(--color-border);
+        }
+        .text-text-secondary {
+            color: var(--color-text-secondary);
+        }
+        .bg-surface {
+            background-color: var(--color-surface);
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item[open] summary .plus-icon {
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+        <!-- Header/Hero Section -->
+        <header class="grid md:grid-cols-2 gap-12 items-center mb-32">
+            <div class="text-center md:text-left">
+                <h1 class="text-5xl md:text-7xl font-black tracking-tight">Cut Through The <span class="gradient-text">Noise</span></h1>
+                <p class="mt-6 text-lg md:text-xl text-text-secondary max-w-xl mx-auto md:mx-0">Stop guessing. Start knowing. We replace vanity metrics with verifiable proof of impact, giving you crystal-clear data for your next hire.</p>
+                <div class="mt-8 flex justify-center md:justify-start space-x-4">
+                    <a href="#pricing" class="primary-button font-bold py-3 px-8 rounded-lg">View Plans</a>
+                    <a href="#demo" class="secondary-button font-bold py-3 px-8 rounded-lg">View Demo</a>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <img src="https://updatedcardscript.standard.us-east-1.oortstorages.com/Remove%20background%20project.png" alt="SocialAudits illustrative graphic" class="rounded-2xl max-w-sm w-full">
+            </div>
+        </header>
+
+        <!-- The Problem Section -->
+        <section class="mb-32 text-center">
+            <h2 class="text-4xl font-bold mb-4">The Problem: <span class="text-[--color-primary]">Chaos</span> in KOL Marketing</h2>
+             <p class="text-lg text-text-secondary max-w-3xl mx-auto mb-12">Your budget is at risk from ghost followers, botted engagement, and brand-damaging partnerships. Without verifiable data, you can't prove what's working.</p>
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto text-left">
+                <div class="bg-card border border-border rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-[--color-danger] mb-4">The Fear of Fraud</h3>
+                    <p class="text-text-secondary">Your budget is bleeding out on ghost followers and botted engagement. Can you afford to keep guessing?</p>
+                </div>
+                <div class="bg-card border border-border rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-[--color-danger] mb-4">The Risk of Ruin</h3>
+                    <p class="text-text-secondary">A partnership with the wrong influencer can destroy your brand overnight. Why roll those dice?</p>
+                </div>
+                 <div class="bg-card border border-border rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-[--color-danger] mb-4">The Danger of Deception</h3>
+                    <p class="text-text-secondary">Without verifiable data, you can’t prove marketing works. Stakeholders won’t wait forever.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Solution Section -->
+        <section class="mb-32 text-center">
+            <h2 class="text-4xl font-bold mb-4">The Solution: <span class="text-[--color-primary]">Clarity Over Chaos</span></h2>
+             <p class="text-lg text-text-secondary max-w-3xl mx-auto mb-12">When fraud is everywhere and bots are indistinguishable from fans, you don’t need more noise — you need the truth. SocialAudits turns doubt into data.</p>
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto text-left">
+                <div class="bg-card border border-border rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-[--color-success] mb-4">Proof Over Promises</h3>
+                    <p class="text-text-secondary">No more trusting screenshots. We expose the real numbers behind every influencer.</p>
+                </div>
+                <div class="bg-card border border-border rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-[--color-success] mb-4">Bot-Free by Design</h3>
+                    <p class="text-text-secondary">Ghost followers and manipulated impressions are filtered out by default.</p>
+                </div>
+                 <div class="bg-card border border-border rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-[--color-success] mb-4">ROI You Can Defend</h3>
+                    <p class="text-text-secondary">Give your team — and your board — proof of what worked and what to repeat.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Demo Section -->
+        <section id="demo" class="mb-32 text-center">
+            <h2 class="text-4xl font-bold mb-6">This Is How Easy It Is to <span class="text-[--color-primary]">Fake Influence</span></h2>
+            <p class="text-lg text-text-secondary mb-8 max-w-3xl mx-auto">This demo shows how engagement can be manipulated, creating a deceptive appearance of reach. Our platform sees right through it.</p>
+            <div class="w-full max-w-4xl mx-auto rounded-2xl overflow-hidden border-2 border-[--color-border] shadow-2xl">
+                <video controls class="w-full h-full" poster="https://placehold.co/1920x1080/F8F9FC/111827?text=Click+to+Play+Demo">
+                    <source src="https://updatedcardscript.standard.us-east-1.oortstorages.com/anotherinfluencer%20(1).mov" type="video/mp4" />
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="mb-32">
+            <div class="bg-card border border-border rounded-2xl p-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <p class="text-5xl font-black gradient-text">94%</p>
+                    <p class="text-text-secondary mt-2">Bot Detection Accuracy</p>
+                </div>
+                <div>
+                    <p class="text-5xl font-black gradient-text">12,450</p>
+                    <p class="text-text-secondary mt-2">Active Audits</p>
+                </div>
+                <div>
+                    <p class="text-5xl font-black gradient-text">45M+</p>
+                    <p class="text-text-secondary mt-2">Messages Analyzed</p>
+                </div>
+                <div>
+                    <p class="text-5xl font-black gradient-text">156</p>
+                    <p class="text-text-secondary mt-2">Enterprise Clients</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works / Pipeline Section -->
+        <section class="mb-32 text-center">
+            <h2 class="text-4xl font-bold mb-4">Our Exclusive Pipeline, Powered by koat.ai</h2>
+            <p class="text-lg text-text-secondary mb-12 max-w-4xl mx-auto">An inside look at the powerful engine that drives our insights, turning raw data into your competitive advantage.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
+                <div class="bg-card border border-border rounded-2xl p-6 text-left"><h3 class="text-xl font-bold text-[--color-primary] mb-2">1. Partnership</h3><p class="text-base text-text-secondary">Exclusive access to real‑time crypto data, pricing, and 1B+ enriched history.</p></div>
+                <div class="bg-card border border-border rounded-2xl p-6 text-left"><h3 class="text-xl font-bold text-[--color-primary] mb-2">2. Ingestion</h3><p class="text-base text-text-secondary">koat.ai ingests millions of data points from social and 20k+ outlets.</p></div>
+                <div class="bg-card border border-border rounded-2xl p-6 text-left"><h3 class="text-xl font-bold text-[--color-primary] mb-2">3. Filtering</h3><p class="text-base text-text-secondary">Advanced bot‑detection removes automated activity for authentic signals.</p></div>
+                <div class="bg-card border border-border rounded-2xl p-6 text-left"><h3 class="text-xl font-bold text-[--color-primary] mb-2">4. Enrichment</h3><p class="text-base text-text-secondary">Sentiment, emotion, and topic modeling quantify who drives conversation.</p></div>
+                <div class="bg-card border border-border rounded-2xl p-6 text-left"><h3 class="text-xl font-bold text-[--color-primary] mb-2">5. Delivery</h3><p class="text-base text-text-secondary">Anomaly detection flags manipulation before insights ship to dashboards.</p></div>
+            </div>
+        </section>
+        
+        <!-- Join the Trust Ecosystem Section -->
+        <section class="mb-32 text-center">
+            <h2 class="text-4xl font-bold mb-12">Join the Trust Ecosystem</h2>
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto text-left">
+                <div class="bg-card border border-border rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-[--color-primary] mb-4">For Influencers & KOLs</h3>
+                    <ul class="space-y-3 text-text-secondary">
+                        <li class="flex items-start"><strong class="text-[--color-primary] mr-2">✓</strong> Prove True Influence & showcase authentic engagement.</li>
+                        <li class="flex items-start"><strong class="text-[--color-primary] mr-2">✓</strong> Access our curated brand marketplace.</li>
+                        <li class="flex items-start"><strong class="text-[--color-primary] mr-2">✓</strong> Use verifiable data to command higher rates.</li>
+                    </ul>
+                </div>
+                <div class="bg-card border border-border rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-[--color-primary] mb-4">For Brands & Agencies</h3>
+                    <ul class="space-y-3 text-text-secondary">
+                        <li class="flex items-start"><strong class="text-[--color-primary] mr-2">✓</strong> 500+ pre‑audited KOLs in our marketplace.</li>
+                        <li class="flex items-start"><strong class="text-[--color-primary] mr-2">✓</strong> Discover true campaign performance.</li>
+                        <li class="flex items-start"><strong class="text-[--color-primary] mr-2">✓</strong> Know what actually works to maximize ROI.</li>
+                    </ul>
+                </div>
+                <div class="bg-card border border-border rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-[--color-primary] mb-4">For Retail</h3>
+                    <ul class="space-y-3 text-text-secondary">
+                        <li class="flex items-start"><strong class="text-[--color-primary] mr-2">✓</strong> Make informed trust decisions on who to follow.</li>
+                        <li class="flex items-start"><strong class="text-[--color-primary] mr-2">✓</strong> See through hype vs. organic conversation.</li>
+                        <li class="flex items-start"><strong class="text-[--color-primary] mr-2">✓</strong> Measure real impact and gauge potential.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="mb-32 text-center">
+            <h2 class="text-4xl font-bold mb-4">Flexible Pricing for Every Stage</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12 max-w-6xl mx-auto">
+                <div class="bg-card border border-border rounded-2xl p-8 text-left flex flex-col">
+                    <h3 class="text-2xl font-bold">24-Hour Pulse</h3>
+                    <p class="text-5xl font-black my-4 gradient-text">$59</p>
+                    <ul class="space-y-2 text-text-secondary flex-grow">
+                        <li>• Viral Post Analysis</li>
+                        <li>• Immediate Manipulation Insights</li>
+                        <li>• Based on Historical Data</li>
+                    </ul>
+                    <p class="text-sm text-text-secondary mt-6 italic">Ideal for a quick check on a specific piece of content.</p>
+                </div>
+                <div class="bg-card border-2 border-[--color-accent] rounded-2xl p-8 text-left flex flex-col">
+                    <h3 class="text-2xl font-bold">7-Day Breakdown</h3>
+                    <p class="text-5xl font-black my-4 gradient-text">$299</p>
+                    <ul class="space-y-2 text-text-secondary flex-grow">
+                        <li>• Weekly Performance Summary</li>
+                        <li>• Trend Analysis</li>
+                        <li>• Based on Historical Data</li>
+                    </ul>
+                     <p class="text-sm text-text-secondary mt-6 italic">Ideal for understanding weekly campaign performance.</p>
+                </div>
+                <div class="bg-card border border-border rounded-2xl p-8 text-left flex flex-col">
+                    <h3 class="text-2xl font-bold">Official Audit (Subscription)</h3>
+                    <p class="text-5xl font-black my-4 gradient-text">$599<span class="text-2xl font-semibold text-text-secondary">/mo</span></p>
+                    <ul class="space-y-2 text-text-secondary flex-grow">
+                        <li>• Real-Time Tracking (10s intervals)</li>
+                        <li>• Deleted Content Capture</li>
+                        <li>• Daily & Monthly Reports</li>
+                        <li>• "Verified Audit" Status</li>
+                    </ul>
+                    <p class="text-sm text-text-secondary mt-6 italic">Ideal for ongoing due diligence and KOL certification.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="mb-32">
+            <h2 class="text-4xl font-bold text-center mb-12">Trusted by Industry Leaders</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <blockquote class="bg-card border border-border rounded-2xl p-8 italic text-lg text-[--color-primary]">“SocialAudits helped us identify the real impact of our KOL campaigns and saved thousands in wasted spend.”<cite class="block not-italic text-right font-bold text-[--color-primary] mt-4">— Bitlayer Labs</cite></blockquote>
+                <blockquote class="bg-card border border-border rounded-2xl p-8 italic text-lg text-[--color-primary]">“The only report that gave us true, actionable data on influencer performance.”<cite class="block not-italic text-right font-bold text-[--color-primary] mt-4">— Agency Client</cite></blockquote>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="max-w-3xl mx-auto mb-24">
+            <h2 class="text-4xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQ items will be injected here by JS -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 border-t border-border bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-bold text-lg mb-4">SocialAudits.ai</h3>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3">Product</h4>
+                    <ul class="space-y-2 text-text-secondary">
+                        <li><a href="#" class="hover:text-[--color-primary]">Features</a></li>
+                        <li><a href="#pricing" class="hover:text-[--color-primary]">Pricing</a></li>
+                        <li><a href="#" class="hover:text-[--color-primary]">Case Studies</a></li>
+                    </ul>
+                </div>
+                <div>
+                     <h4 class="font-semibold mb-3">Company</h4>
+                    <ul class="space-y-2 text-text-secondary">
+                        <li><a href="#" class="hover:text-[--color-primary]">About Us</a></li>
+                        <li><a href="#" class="hover:text-[--color-primary]">Careers</a></li>
+                        <li><a href="#" class="hover:text-[--color-primary]">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                     <h4 class="font-semibold mb-3">Stay Updated</h4>
+                     <p class="text-text-secondary mb-3">Join our newsletter for the latest insights.</p>
+                     <input type="email" placeholder="Enter your email" class="w-full bg-surface border border-border rounded-md py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-[--color-accent]">
+                </div>
+            </div>
+            <p class="text-text-secondary text-sm mt-12">&copy; 2024 SocialAudits. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqs = [
+                {
+                    q: "What makes SocialAudits different from other analytics platforms?",
+                    a: "We focus on forensic-grade intelligence, not just surface-level data. Through our exclusive partnership with koat.ai, we access over 1 billion historical data points and use advanced algorithms to detect manipulation, providing a true picture of an influencer's impact."
+                },
+                {
+                    q: "How long does it take to get a report?",
+                    a: "Our standard one-off audits are delivered within 24 hours of your order. Subscription clients receive daily updates and comprehensive monthly reports."
+                },
+                {
+                    q: "Do you offer custom solutions for enterprise clients?",
+                    a: "Yes. Our Enterprise plan includes full platform access, API and data licensing, and custom service-level agreements (SLAs) to meet the specific needs of your organization."
+                },
+                {
+                    q: "What platforms can SocialAudits analyze?",
+                    a: "We have a real-time pipeline from Reddit, Twitter/X, YouTube, and over 20,000 news sources. We are also actively integrating Telegram and Discord."
+                },
+                {
+                    q: "How secure is my data with SocialAudits?",
+                    a: "Data security is our top priority. We use industry-standard encryption and security protocols to ensure your data is always protected. Our platform is built on a foundation of trust and transparency."
+                }
+            ];
+
+            const faqContainer = document.getElementById('faq-container');
+            faqs.forEach(faq => {
+                const item = document.createElement('details');
+                item.className = 'faq-item bg-card border border-border rounded-lg p-4 cursor-pointer';
+                item.innerHTML = `
+                    <summary class="flex justify-between items-center font-semibold">
+                        ${faq.q}
+                        <span class="plus-icon transform transition-transform duration-200 text-[--color-accent] text-2xl">+</span>
+                    </summary>
+                    <p class="text-text-secondary mt-4 text-left">${faq.a}</p>
+                `;
+                item.addEventListener('toggle', (e) => {
+                    const icon = e.target.querySelector('.plus-icon');
+                    if (e.target.open) {
+                        icon.style.transform = 'rotate(45deg)';
+                    } else {
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                });
+                faqContainer.appendChild(item);
+            });
+        });
+    </script>
+
+</body>
+</html>
